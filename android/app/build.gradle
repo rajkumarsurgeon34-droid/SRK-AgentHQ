@@ -1,0 +1,41 @@
+plugins {
+    id "com.android.application"
+}
+
+def ksFile = System.getenv("SRK_KEYSTORE_FILE")
+
+android {
+    namespace "com.shazverse.srkagenthq"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.shazverse.srkagenthq"
+        minSdk 24
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv("SRK_VERSION_CODE") ?: "1")
+        versionName "1.0." + (System.getenv("SRK_VERSION_CODE") ?: "0")
+    }
+
+    signingConfigs {
+        if (ksFile) {
+            release {
+                storeFile file(ksFile)
+                storePassword System.getenv("SRK_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("SRK_KEY_ALIAS")
+                keyPassword System.getenv("SRK_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

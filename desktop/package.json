@@ -1,0 +1,70 @@
+{
+  "name": "srk-agenthq-desktop",
+  "productName": "SRK AgentHQ",
+  "version": "1.0.0",
+  "description": "SRK AgentHQ \u2014 run a team of AI agents from one dashboard. By Dr. M. Rajkumar, ShazVerse Technologies.",
+  "author": {
+    "name": "Dr. M. Rajkumar (ShazVerse Technologies)",
+    "email": "contact@shazverse.com"
+  },
+  "homepage": "https://shazverse.com",
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "prepare-server": "node scripts/prepare-server.mjs",
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "srkServer": {
+    "package": "paperclipai",
+    "version": "2026.1117.0"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.shazverse.srkagenthq",
+    "productName": "SRK AgentHQ",
+    "copyright": "Copyright \u00a9 2026 Dr. M. Rajkumar, ShazVerse Technologies",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build-resources/server.tgz",
+        "to": "server.tgz"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "SRK-AgentHQ-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SRK AgentHQ",
+      "uninstallDisplayName": "SRK AgentHQ",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "compression": "normal"
+  },
+  "dependencies": {
+    "tar": "^7.4.3"
+  }
+}
