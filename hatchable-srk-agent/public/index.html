@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><title>SRK Agent — Autonomous AI Workspace</title>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><strong>SRK<span> Agent</span></strong><small>INTELLIGENCE WORKSPACE</small></div></div>
+    <button class="new-task" id="newTask">＋ <span>New task</span></button>
+    <div class="side-label">WORKSPACE</div>
+    <div class="nav-item active">◈ <span>Agent chat</span></div>
+    <div class="nav-item">⌘ <span>Research</span><em>LIVE</em></div>
+    <div class="nav-item">▤ <span>Artifacts</span></div>
+    <div class="side-label history-label">RECENT TASKS</div>
+    <div id="sessions" class="sessions"><div class="muted small">Your tasks will appear here.</div></div>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>Agent systems operational</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand">SRK <b>Agent</b></div>
+      <div class="breadcrumbs">Workspace <span>/</span> <b>Agent chat</b></div>
+      <div class="top-actions"><span class="secure">● Secure workspace</span><button id="accountBtn" class="account">Account</button></div>
+    </header>
+    <section class="workspace">
+      <div class="welcome" id="welcome">
+        <div class="orb"><div class="orb-core">✳</div></div>
+        <div class="eyebrow">YOUR AUTONOMOUS AI WORKSPACE</div>
+        <h1>What can I help<br><span>you accomplish?</span></h1>
+        <p>Give SRK Agent a goal. It can plan, research the web, reason across steps and help you create.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Research the latest trends in AI agents and give me a sourced summary."><b>⌕</b><span><strong>Research a topic</strong><small>Find information and synthesise sources</small></span><i>↗</i></button>
+          <button class="suggestion" data-prompt="Design a full-stack SaaS application architecture for a startup."><b>⌘</b><span><strong>Design an application</strong><small>Architecture, stack and implementation plan</small></span><i>↗</i></button>
+          <button class="suggestion" data-prompt="Create a 30-day marketing strategy for a new technology product in India."><b>◉</b><span><strong>Build a strategy</strong><small>Turn a goal into actionable steps</small></span><i>↗</i></button>
+        </div>
+      </div>
+      <div class="conversation hidden" id="conversation"><div id="messages" class="messages"></div></div>
+      <div class="composer-wrap">
+        <div class="run-status hidden" id="runStatus"><span class="pulse"></span><span id="statusText">Planning your task…</span></div>
+        <form id="composer" class="composer">
+          <textarea id="taskInput" rows="2" maxlength="12000" placeholder="Tell SRK Agent what you want to accomplish…" required></textarea>
+          <div class="composer-footer">
+            <div class="composer-tools"><label class="model-label">MODEL <select id="modelSelect"><option value="auto">Auto select</option><option value="gpt">GPT</option><option value="sonnet">Claude</option><option value="gemini">Gemini</option></select></label><span class="tool-chip">⌕ Web research</span><span class="tool-chip">◈ Multi-step</span></div>
+            <button class="send" id="sendBtn" type="submit">Run agent <span>↑</span></button>
+          </div>
+        </form>
+        <div class="disclaimer">SRK Agent can make mistakes. Review important information and approve consequential actions.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>

@@ -1,0 +1,57 @@
+name = "SRK Agent"
+[auth]
+enabled = true
+providers = ["email"]
+signup = "open"
+
+[ai]
+required = true
+description = "SRK Agent uses connected AI providers for multi-model agent reasoning. Connect an authorised OpenAI, Anthropic or Google provider in Setup."
+
+[db.tables.agent_sessions]
+read = "own"
+write = "own"
+
+[db.tables.agent_messages]
+read = "own"
+write = "own"
+
+[db.tables.agent_runs]
+read = "own"
+write = "own"
+
+[db.tables.agent_artifacts]
+read = "own"
+write = "own"
+
+[db.tables.agent_workspaces]
+read = "own"
+write = "own"
+
+[db.tables.agent_workspace_files]
+read = "own"
+write = "own"
+
+[db.tables.agent_workspace_events]
+read = "own"
+write = "own"
+
+[[secret]]
+name = "E2B_API_KEY"
+required = true
+description = "E2B API key used by SRK Agent to create isolated cloud sandboxes for code execution."
+
+[[secret]]
+name = "SRK_EXECUTION_URL"
+required = true
+description = "Base URL of the SRK Execution Bridge service hosted on Render."
+
+[[secret]]
+name = "SRK_EXECUTION_TOKEN"
+required = true
+description = "Shared authentication token used by SRK Agent to securely call the SRK Execution Bridge."
+
+[[config]]
+name = "ai_provider"
+default = "gemini"
+description = "Preferred AI provider for SRK Agent (gemini, gpt, or sonnet)."
