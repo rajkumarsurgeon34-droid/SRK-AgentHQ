@@ -2,7 +2,7 @@ services:
   - type: web
     name: srk-execution-bridge
     runtime: node
-    plan: starter
+    plan: free
     rootDir: execution-bridge
     buildCommand: npm install
     startCommand: npm start
