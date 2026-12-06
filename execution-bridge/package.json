@@ -1,0 +1,17 @@
+{
+  "name": "srk-execution-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Authenticated Node.js bridge between SRK Agent and E2B isolated sandboxes",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "e2b": "^2.67.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
+  }
+}
