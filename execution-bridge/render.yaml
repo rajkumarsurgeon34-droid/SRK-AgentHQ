@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: srk-execution-bridge
+    runtime: node
+    plan: starter
+    rootDir: execution-bridge
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: E2B_API_KEY
+        sync: false
+      - key: SRK_EXECUTION_TOKEN
+        sync: false
